@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bem-vindos a Derry — Brasil</title>
+  <meta name="description" content="Bem-vindos a Derry - Site estilo 'IT: Welcome to Derry' - lista de episódios" />
+  <style>
+    /* ====== Reset básico ====== */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body,#app{height:100%}
+    body{
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background:#05060a; /* preto profundo */
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.2;
+    }
+
+    /* ====== Layout Básico ====== */
+    header{
+      padding:22px 24px;
+      display:flex;
+      align-items:center;
+      gap:16px;
+    }
+    header img.logo{
+      width:160px;
+      max-width:40%;
+      height:auto;
+      object-fit:contain;
+    }
+
+    main{
+      padding: 8px 20px 40px;
+      max-width:900px;
+      margin:0 auto;
+    }
+
+    /* ====== HERO (tela 1) ====== */
+    .hero{
+      position:relative;
+      height:88vh;
+      min-height:720px;
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      overflow:hidden;
+      background:linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.9));
+    }
+    .hero .left-space{
+      flex:1;
+    }
+    .hero .penny{
+      width:52%;
+      max-width:520px;
+      height:auto;
+      transform:translateX(20px);
+      object-fit:contain;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.6));
+    }
+
+    /* Balão "EPISÓDIOS" (clique aqui) */
+    .balloon-btn{
+      position:absolute;
+      left:50%;
+      top:46%;
+      transform:translate(-50%,-50%);
+      width:320px;
+      height:320px;
+      border-radius:50%;
+      background: radial-gradient(circle at 30% 25%, rgba(255,0,0,0.95), rgba(150,0,0,0.85) 50%, rgba(100,0,0,0.9) 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 14px 40px rgba(0,0,0,0.8), inset 0 -10px 30px rgba(0,0,0,0.25);
+      cursor:pointer;
+      transition:transform .18s ease, box-shadow .18s ease;
+      z-index:2;
+    }
+    .balloon-btn:active{ transform:translate(-50%,-50%) scale(.98) }
+    .balloon-btn:hover{ box-shadow:0 20px 60px rgba(0,0,0,0.9) }
+
+    .balloon-btn h1{
+      font-size:34px;
+      letter-spacing:1px;
+      font-weight:800;
+      color:#000;
+      text-transform:uppercase;
+      text-align:center;
+      padding:8px;
+    }
+
+    /* ====== EPISÓDIOS - lista (tela 2) ====== */
+    .episodes-list{
+      padding-top:12px;
+    }
+    .section-title{
+      font-size:36px;
+      font-weight:800;
+      margin:24px 0;
+      text-transform:uppercase;
+      letter-spacing:.6px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:18px;
+      margin-bottom:40px;
+    }
+    .card{
+      background:#fff;
+      height:140px;
+      border-radius:12px;
+      box-shadow:0 8px 18px rgba(0,0,0,0.5);
+      overflow:hidden;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      padding:16px;
+      gap:16px;
+    }
+    .card .thumb{
+      width:220px;
+      max-width:38%;
+      height:100%;
+      background:#ddd;
+      border-radius:8px;
+      flex-shrink:0;
+      object-fit:cover;
+    }
+    .card .meta{
+      color:#000;
+      flex:1;
+    }
+    .card .meta h3{
+      font-size:18px;
+      margin-bottom:8px;
+      text-transform:uppercase;
+    }
+    .card .meta p{
+      font-size:14px;
+      color:#222;
+      opacity:.7;
+    }
+
+    /* ====== EPISÓDIO (tela 3) ====== */
+    .episode-view{
+      padding-top:8px;
+    }
+    .player-card{
+      background:#fff;
+      border-radius:12px;
+      padding:12px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.6);
+      margin-bottom:40px;
+    }
+    .player-card .title{
+      color:#000;
+      font-weight:800;
+      font-size:26px;
+      text-transform:uppercase;
+      margin-bottom:12px;
+    }
+    video{
+      width:100%;
+      height:auto;
+      border-radius:8px;
+      background:#000;
+    }
+    .controls-row{
+      display:flex;
+      gap:12px;
+      margin-top:10px;
+      align-items:center;
+    }
+    .btn{
+      background:transparent;
+      color:#fff;
+      border:1px solid rgba(255,255,255,0.12);
+      padding:8px 12px;
+      border-radius:8px;
+      cursor:pointer;
+      transition:background .12s;
+    }
+    .btn.primary{
+      background:#e11;
+      border-color:#e11;
+      color:#fff;
+    }
+    .back{
+      color:#fff;
+      text-decoration:none;
+      display:inline-block;
+      margin-bottom:14px;
+    }
+
+    /* ====== Responsividade para telas grandes ====== */
+    @media(min-width:880px){
+      .grid{ grid-template-columns: 1fr; }
+      .hero{ height:88vh; min-height:720px; }
+      .balloon-btn{ width:360px; height:360px }
+      header img.logo{ width:220px }
+      .card{ height:160px }
+    }
+
+    @media(min-width:1200px){
+      main{ max-width:1100px }
+      .grid{ grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <!-- Coloque aqui a sua logo em assets/logo.png -->
+      <img src="assets/logo.png" alt="Welcome to Derry - logo" class="logo" />
+    </header>
+
+    <main>
+      <!-- ===== HERO / TELA 1 ===== -->
+      <section id="screen-home" class="hero" aria-hidden="false">
+        <div class="left-space"></div>
+
+        <!-- Balão clicável -->
+        <div class="balloon-btn" id="go-episodes" title="Clique para ver episódios">
+          <h1>EPISÓDIOS</h1>
+        </div>
+
+        <!-- Imagem do Pennywise à direita (coloque em assets/pennywise.png) -->
+        <img src="assets/pennywise.png" alt="" class="penny" />
+      </section>
+
+      <!-- ===== EPISÓDIOS - LISTA / TELA 2 ===== -->
+      <section id="screen-episodes" style="display:none;">
+        <a href="#" class="back btn" id="back-home">← voltar</a>
+        <h2 class="section-title">S1: EPISÓDIOS</h2>
+        <div class="episodes-list">
+          <div class="grid" id="episodes-grid"></div>
+        </div>
+      </section>
+
+      <!-- ===== EPISÓDIO ESPECÍFICO / TELA 3 ===== -->
+      <section id="screen-episode" style="display:none;">
+        <a href="#" class="back btn" id="back-episodes">← voltar</a>
+
+        <div class="episode-view">
+          <div class="player-card">
+            <div class="title" id="episode-title">NOITE ESCURA (T1, EP1)</div>
+
+            <!-- Player -->
+            <video id="player" controls poster="assets/hero.jpg">
+              <!-- Fonte será atribuída via JS -->
+              Seu navegador não suporta o elemento de vídeo.
+            </video>
+
+            <div class="controls-row">
+              <button class="btn primary" id="play-pause">Play / Pausa</button>
+              <label style="color:#fff;font-size:13px">Substituir vídeo: <input id="file-input" type="file" accept="video/*" style="display:inline-block;margin-left:8px"></label>
+              <span style="margin-left:auto;color:#999;font-size:13px">Arquivo local ou use o botão de voltar para trocar vídeos</span>
+            </div>
+          </div>
+
+          <!-- Texto/descrição do episódio -->
+          <div style="color:#fff; margin-top:16px; line-height:1.5;">
+            <strong id="episode-desc">Descrição do episódio aparecerá aqui.</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    /*******************************
+     * Dados dos episódios
+     * Cada objeto deve ter:
+     * id, title, desc, thumb (poster), video (url local ou remoto)
+     * - Substitua os valores 'videos/episodioX.mp4' pelos seus arquivos
+     *******************************/
+    const episodes = [
+      { id:1, title:"Noite Escura (T1, EP1)", desc:"Episódio 1 - resumo curto.", thumb:"assets/thumb1.jpg", video:"videos/episodio1.mp4" },
+      { id:2, title:"O Rio (T1, EP2)", desc:"Episódio 2 - resumo curto.", thumb:"assets/thumb2.jpg", video:"videos/episodio2.mp4" },
+      { id:3, title:"A Casa (T1, EP3)", desc:"Episódio 3 - resumo curto.", thumb:"assets/thumb3.jpg", video:"videos/episodio3.mp4" },
+      { id:4, title:"Sussurros (T1, EP4)", desc:"Episódio 4 - resumo curto.", thumb:"assets/thumb4.jpg", video:"videos/episodio4.mp4" },
+      { id:5, title:"Segredos (T1, EP5)", desc:"Episódio 5 - resumo curto.", thumb:"assets/thumb5.jpg", video:"videos/episodio5.mp4" },
+      { id:6, title:"O Parque (T1, EP6)", desc:"Episódio 6 - resumo curto.", thumb:"assets/thumb6.jpg", video:"videos/episodio6.mp4" },
+      { id:7, title:"Encontro (T1, EP7)", desc:"Episódio 7 - resumo curto.", thumb:"assets/thumb7.jpg", video:"videos/episodio7.mp4" },
+      { id:8, title:"A Verdade (T1, EP8)", desc:"Episódio 8 - final da temporada.", thumb:"assets/thumb8.jpg", video:"videos/episodio8.mp4" },
+      // 3 extras:
+      { id:9, title:"Extra A", desc:"Bônus 1.", thumb:"assets/thumb9.jpg", video:"videos/extra1.mp4" },
+      { id:10, title:"Extra B", desc:"Bônus 2.", thumb:"assets/thumb10.jpg", video:"videos/extra2.mp4" },
+      { id:11, title:"Extra C", desc:"Bônus 3.", thumb:"assets/thumb11.jpg", video:"videos/extra3.mp4" },
+    ];
+
+    /* Elementos */
+    const screenHome = document.getElementById('screen-home');
+    const screenEpisodes = document.getElementById('screen-episodes');
+    const screenEpisode = document.getElementById('screen-episode');
+    const episodesGrid = document.getElementById('episodes-grid');
+    const goEpisodes = document.getElementById('go-episodes');
+    const backHome = document.getElementById('back-home');
+    const backEpisodes = document.getElementById('back-episodes');
+    const episodeTitle = document.getElementById('episode-title');
+    const episodeDesc = document.getElementById('episode-desc');
+    const player = document.getElementById('player');
+    const playPauseBtn = document.getElementById('play-pause');
+    const fileInput = document.getElementById('file-input');
+
+    /* Preenche a grid de episódios dinamicamente */
+    function renderEpisodesList(){
+      episodesGrid.innerHTML = '';
+      episodes.forEach(ep=>{
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.setAttribute('data-id', ep.id);
+        card.innerHTML = `
+          <img class="thumb" src="${ep.thumb}" alt="thumb ${ep.id}" onerror="this.style.background='#222'; this.src='assets/hero.jpg'">
+          <div class="meta">
+            <h3>${escapeHtml(ep.title)}</h3>
+            <p>${escapeHtml(ep.desc)}</p>
+          </div>
+        `;
+        card.addEventListener('click', ()=> openEpisode(ep.id));
+        episodesGrid.appendChild(card);
+      });
+    }
+
+    /* Navegação simples entre "telas" */
+    function showScreen(name){
+      screenHome.style.display = (name==='home') ? '' : 'none';
+      screenEpisodes.style.display = (name==='episodes') ? '' : 'none';
+      screenEpisode.style.display = (name==='episode') ? '' : 'none';
+      // scroll-top behaviour
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    /* Botões */
+    goEpisodes.addEventListener('click', ()=>{ showScreen('episodes'); });
+    backHome.addEventListener('click', (e)=>{ e.preventDefault(); showScreen('home'); });
+    backEpisodes.addEventListener('click', (e)=>{ e.preventDefault(); showScreen('episodes'); });
+
+    /* Abre página de episódio */
+    function openEpisode(id){
+      const ep = episodes.find(x=>x.id===id);
+      if(!ep) return alert('Episódio não encontrado');
+      episodeTitle.textContent = ep.title;
+      episodeDesc.textContent = ep.desc;
+      // Limpa e define source do <video>
+      player.pause();
+      player.innerHTML = '';
+      const source = document.createElement('source');
+      source.src = ep.video;
+      source.type = 'video/mp4';
+      player.appendChild(source);
+      // Poster com thumb se existir
+      if(ep.thumb) player.setAttribute('poster', ep.thumb);
+      showScreen('episode');
+      // Aguarda pequena fração e tenta carregar
+      setTimeout(()=>{ player.load(); }, 80);
+    }
+
+    /* Play / Pause botão */
+    playPauseBtn.addEventListener('click', ()=>{
+      if(player.paused) player.play();
+      else player.pause();
+    });
+
+    /* Carregar arquivo local para visualização (troca a fonte do video temporariamente) */
+    fileInput.addEventListener('change', (ev)=>{
+      const f = ev.target.files && ev.target.files[0];
+      if(!f) return;
+      const url = URL.createObjectURL(f);
+      // substitui a fonte do player
+      player.pause();
+      player.innerHTML = '';
+      const source = document.createElement('source');
+      source.src = url;
+      source.type = f.type || 'video/mp4';
+      player.appendChild(source);
+      player.load();
+      player.play().catch(()=>{ /* ignore */ });
+      // Nota: arquivo local apenas visual no navegador; se quiser persistir no GitHub, faça o upload do .mp4 para /videos
+    });
+
+    /* Util: escape HTML básico */
+    function escapeHtml(unsafe) {
+      return String(unsafe).replace(/[&<"'>]/g, function(m) {
+        return ({
+          '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'
+        })[m];
+      });
+    }
+
+    /* Inicialização */
+    renderEpisodesList();
+    showScreen('home');
+
+    /* DICA: se você quiser abrir direto um episódio via URL, poderia parsear hash, ex: #ep=3 */
+    (function handleHashStart(){
+      const h = location.hash;
+      if(h && h.startsWith('#ep=')){
+        const id = parseInt(h.split('=')[1],10);
+        if(!isNaN(id)) openEpisode(id);
+      }
+    })();
+  </script>
+</body>
+</html>
